@@ -1,0 +1,144 @@
+name: SheetOMR 3.0.0 · Release
+on:
+  push:
+    branches: ['publish/v3.0.0']
+    paths: ['.github/workflows/release-3.yml']
+permissions:
+  contents: write
+concurrency: release-sheetomr-3
+jobs:
+  publish:
+    if: github.repository == 'Feili90/SheetOMR-Releases'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      TARGET: df03c7e6f7920f29ee143e801d8248b09ac963a3
+      TAG: v3.0.0
+      REPO: repos/Feili90/SheetOMR-Releases
+    steps:
+      - name: Fetch the staged package data and verify the original archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "$REPO/commits/main" | jq -e --arg sha "$TARGET" '.sha==$sha'
+          gh api "$REPO/git/matching-refs/tags/$TAG" | jq -e 'all(.[]; .ref != "refs/tags/v3.0.0")'
+          gh api "$REPO/releases" | jq -e 'all(.[]; .tag_name != "v3.0.0")'
+          mkdir bundle parts
+          cat > bundle/SHA256SUMS.txt <<'EOF'
+          0152c0c6c6cb9e2677799035fcf72a5293b08d298ce8272e08225cdf137ab882  SheetOMR-3.0-Mac-arm64.zip
+          8b0c34b1a2524faac5f29a3707ca249e58dc0533b13f8a46e085d8a1ee9d4cae  SheetOMR-3.0-Windows-x64-Setup.zip
+          2a4636a041f0dc5b0ea2732c8b8f05a7c5a8114d4ae3b18268c57b1354afe16c  SheetOMR-3.0-Windows-x64-Portable.zip
+          EOF
+          cat > manifest <<'EOF'
+          d887779bf923564261a88a0cc4490f58f53bab89 SheetOMR-3.0-Mac-arm64.zip.000
+          bb42640d3a1e471caba0c91f18c20e82e34187c0 SheetOMR-3.0-Mac-arm64.zip.001
+          d211e6853692b7dd1d4bfa8e88715b592528a130 SheetOMR-3.0-Mac-arm64.zip.002
+          d5ec6b4bbbb531e2ec421f9b32f62b840d87ad0f SheetOMR-3.0-Mac-arm64.zip.003
+          5d08dc892c465a8f2cb16941791d88fe2456e042 SheetOMR-3.0-Mac-arm64.zip.004
+          21dd7c88001401b94b7830545ee6d6f771617a4a SheetOMR-3.0-Mac-arm64.zip.005
+          04c51481aa0822e600323b7660cef231e440fa58 SheetOMR-3.0-Mac-arm64.zip.006
+          2adbe2b2709eb2743b193bfb5920ee9d12b54d96 SheetOMR-3.0-Mac-arm64.zip.007
+          fe385ff0f3271517f68f5a99bbf82c20e37f67cf SheetOMR-3.0-Mac-arm64.zip.008
+          8bc56d297f6a99dbefb18051f820355a760d1f66 SheetOMR-3.0-Mac-arm64.zip.009
+          17a33954c3f9749afce9b9aba55f337bc7f9b0b7 SheetOMR-3.0-Mac-arm64.zip.010
+          e4c6801a248601e50b504804ee4607d6ab5e0cad SheetOMR-3.0-Mac-arm64.zip.011
+          4dafbdbfb6a4f567fd21179492bc5363a20b1520 SheetOMR-3.0-Mac-arm64.zip.012
+          3f1592eeec25fde6f6360655cd2e01889a91c7d4 SheetOMR-3.0-Mac-arm64.zip.013
+          d92084fcc5207c37594f60142f6109fc77f6c3a7 SheetOMR-3.0-Mac-arm64.zip.014
+          d3ad4959c82b0b8ed40a69c54016e4b790aba2d9 SheetOMR-3.0-Windows-x64-Setup.zip.000
+          da55ca88deb87eb60a1e85c42d31bf045aca9c69 SheetOMR-3.0-Windows-x64-Setup.zip.001
+          1599d7822c0543f016bc305fc06faca69308c37c SheetOMR-3.0-Windows-x64-Setup.zip.002
+          cbfa7fe19a135b338d0a43103011b77001c4ec8b SheetOMR-3.0-Windows-x64-Setup.zip.003
+          0ad9aa789c4910b0fb3825f8bc4a0bcf19b3f8bd SheetOMR-3.0-Windows-x64-Setup.zip.004
+          f3c7ddf110584a2140d13f33bc74acd7a4e24d1b SheetOMR-3.0-Windows-x64-Setup.zip.005
+          1f917490bd6211c7ec849288487dec0fbacf59ec SheetOMR-3.0-Windows-x64-Setup.zip.006
+          33426db56ade643c343199a232b798c8b4f3323c SheetOMR-3.0-Windows-x64-Setup.zip.007
+          1c78490567262811e114049aea442767f2696d46 SheetOMR-3.0-Windows-x64-Setup.zip.008
+          248dcb7a0d3088387d88d57a87f432750b2c4f5c SheetOMR-3.0-Windows-x64-Setup.zip.009
+          597441fb432b9260eb421acf4903eec478a6163c SheetOMR-3.0-Windows-x64-Setup.zip.010
+          ac5dc6914949457cdcca19c51802efe7be4c1e24 SheetOMR-3.0-Windows-x64-Setup.zip.011
+          b0be58ec4d2145368c6f3606fc8316d0e8d18f00 SheetOMR-3.0-Windows-x64-Setup.zip.012
+          410d6de0710365bc79c4dedd04799608d1a88853 SheetOMR-3.0-Windows-x64-Portable.zip.000
+          e443ddc6368075e44c8c235801db2af83495ba24 SheetOMR-3.0-Windows-x64-Portable.zip.001
+          1cf625cfbde4fdb42348f74014413fbb7cfb21db SheetOMR-3.0-Windows-x64-Portable.zip.002
+          c9c1544cd32bdacfdace91e26f475ae69281a550 SheetOMR-3.0-Windows-x64-Portable.zip.003
+          d9f86154ac7612551a40ee6195d35663e31639d7 SheetOMR-3.0-Windows-x64-Portable.zip.004
+          09ddb31dca8328c918f7e07e8e274a30f2187af0 SheetOMR-3.0-Windows-x64-Portable.zip.005
+          b7c5ad3fcebe439e0d1b4074d9f3f1d236bfc4f3 SheetOMR-3.0-Windows-x64-Portable.zip.006
+          9ef78327659ae3debfbea7898dfdf4f573967bea SheetOMR-3.0-Windows-x64-Portable.zip.007
+          598d22a84a470ba9edc78faf3f55ffee685a5ff5 SheetOMR-3.0-Windows-x64-Portable.zip.008
+          384593bf4c83e042db47b3192dd2a6c378df4a1e SheetOMR-3.0-Windows-x64-Portable.zip.009
+          cdcbcea805027d5ab49ebf9b301d0961cf51fd22 SheetOMR-3.0-Windows-x64-Portable.zip.010
+          51bed7b33bb53f8f7ca53c7ac65f54a58efdccaf SheetOMR-3.0-Windows-x64-Portable.zip.011
+          875db2eed449620a83ffc2d1f9bdac6ccb64a712 SheetOMR-3.0-Windows-x64-Portable.zip.012
+          7cc725010d699ba306d6901e22495a31c69421a0 SheetOMR-3.0-Windows-x64-Portable.zip.013
+          62932e02b63d655453d19b612ee8020390eb742b SheetOMR-3.0-Windows-x64-Portable.zip.014
+          067c30283b0656aedcad47e4465ce6fc4c295fb9 SheetOMR-3.0-Windows-x64-Portable.zip.015
+          3cc57ca6670365cb9e88b396af8968680c2e0545 SheetOMR-3.0-Windows-x64-Portable.zip.016
+          19a3ef48507eda295423d64b115bbeb9a958b65b SheetOMR-3.0-Windows-x64-Portable.zip.017
+          EOF
+          xargs -P 4 -n 2 bash -euc '
+            curl -fsSL --retry 4 --retry-all-errors --max-time 60 \
+              -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw+json" \
+              "https://api.github.com/$REPO/git/blobs/$1" -o "parts/$2"
+            test "$(git hash-object "parts/$2")" = "$1"
+          ' _ < manifest
+          while read -r digest file; do
+            cat parts/"$file".* > "bundle/$file"
+          done < bundle/SHA256SUMS.txt
+          cd bundle
+          sha256sum --check SHA256SUMS.txt
+          for file in *.zip; do unzip -tq "$file"; done
+      - name: Check GitHub asset digests before publishing the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > notes.md <<'EOF'
+          ## Ankreuzbögen lokal auswerten
+          
+          SheetOMR 3.0 erkennt Markierungen auf gescannten Formularen mit Einfachauswahl. Kontrolliere unklare Antworten am Bild und exportiere die Ergebnisse einschließlich deiner Korrekturen als CSV oder Excel-Datei.
+          
+          | System | Download | Erste Schritte |
+          | --- | --- | --- |
+          | Windows 11 · x64 | **[Setup · 74 MiB](https://github.com/Feili90/SheetOMR-Releases/releases/download/v3.0.0/SheetOMR-3.0-Windows-x64-Setup.zip)** | ZIP entpacken, Setup ausführen und SheetOMR im Startmenü öffnen. |
+          | Windows 11 · x64 | **[Portable · 103 MiB](https://github.com/Feili90/SheetOMR-Releases/releases/download/v3.0.0/SheetOMR-3.0-Windows-x64-Portable.zip)** | ZIP vollständig entpacken. `SheetOMR.exe` und den Ordner `_internal` zusammenlassen. |
+          | macOS 15 oder neuer · Apple Silicon | **[Mac-App · 83 MiB](https://github.com/Feili90/SheetOMR-Releases/releases/download/v3.0.0/SheetOMR-3.0-Mac-arm64.zip)** | ZIP entpacken und `SheetOMR.app` öffnen. |
+          
+          Python ist enthalten. Unter Windows wird die Microsoft Edge WebView2 Runtime benötigt. Die Windows-Pakete sind unsigniert. Die Mac-App ist lokal signiert und nicht von Apple notarisiert. Das Betriebssystem kann den Start blockieren. Lass die Schutzfunktionen aktiviert.
+          
+          **Zum Ausprobieren** öffne das integrierte Beispiel mit drei künstlichen Seminarbögen. Bei Frage 3 des ersten Bogens sind zwei Kästchen markiert. Über „Nächster Prüfpunkt“ erreichst du die weiteren offenen Antworten.
+          
+          [Kurzanleitung](https://github.com/Feili90/SheetOMR-Releases/blob/v3.0.0/ANLEITUNG.md) · [SHA-256-Prüfsummen](https://github.com/Feili90/SheetOMR-Releases/releases/download/v3.0.0/SHA256SUMS.txt) · [Feedback](https://github.com/Feili90/SheetOMR-Releases/issues/new)
+          
+          Die von GitHub automatisch erzeugten „Source code“-Archive enthalten die Produktseite und die Anleitung. Für die App wähle eines der drei Pakete oben.
+          EOF
+          gh api "$REPO/releases" -X POST -f tag_name="$TAG" -f target_commitish="$TARGET" -f name="SheetOMR 3.0 für Windows und macOS" -F draft=true -F body=@notes.md > draft.json
+          id=$(jq -er '.id' draft.json)
+          upload=$(jq -er '.upload_url | split("{")[0]' draft.json)
+          [[ "$upload" == "https://uploads.github.com/$REPO/releases/$id/assets" ]]
+          for file in bundle/*; do
+            name=$(basename "$file")
+            hash=$(sha256sum "$file" | cut -d' ' -f1)
+            gh api "$upload?name=$name" -X POST -H 'Content-Type: application/octet-stream' --input "$file" > asset.json
+            jq -e --arg name "$name" --arg digest "sha256:$hash" '.state=="uploaded" and .name==$name and .digest==$digest' asset.json
+            jq -r '[.name,.digest] | @tsv' asset.json
+          done
+          gh api "$REPO/releases/$id" | jq -e '.draft and (.assets | length == 4)'
+          gh api "$REPO/releases/$id" -X PATCH -F draft=false > published.json
+          gh api "$REPO/releases/tags/$TAG" > check.json
+          jq -e --argjson id "$id" '.id==$id and .draft==false and .prerelease==false and (.assets|length==4)' check.json
+          jq -r '.html_url, .assets[].browser_download_url' check.json
+          gh api "$REPO/commits/$TAG" | jq -e --arg sha "$TARGET" '.sha==$sha'
+      - name: Verify the three downloads without authentication
+        run: |
+          set -euo pipefail
+          mkdir published
+          cd published
+          for item in ../bundle/*; do
+            name=$(basename "$item")
+            curl -fsSL --retry 5 --retry-all-errors --max-time 100 "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$name" -o "$name"
+            cmp "$name" "$item"
+          done
+          sha256sum --check SHA256SUMS.txt
