@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SheetOMR · Ankreuzbögen lokal auswerten</title>
+<meta name="description" content="Papierfragebögen einlesen, unklare Antworten am Bild prüfen und als CSV oder Excel exportieren. SheetOMR für Windows und Mac.">
+<meta name="theme-color" content="#f8faf5">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="oben"><nav class="wrap"><a class="brand" href="#oben"><img width="34" height="34" src="media/icon.svg" alt="">SheetOMR</a><a href="#einblick">Einblicke</a><a href="#fragen">Fragen</a><a href="#download" class="navbutton">Download <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a></nav></header>
+<main>
+<section class="wrap hero">
+ <div><p class="label"><i></i>Desktop 3.0 &nbsp; / &nbsp; Windows + macOS</p>
+ <h1>Vom Kreuz<br>zur <em>Tabelle.</em></h1>
+ <p class="lead">Lies gescannte Ankreuzbögen ein, prüfe unklare Antworten am Bild und exportiere die Ergebnisse für Excel oder R. Alles auf deinem Rechner.</p>
+ <div class="buttons"><a class="button" href="#download">SheetOMR herunterladen <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a><a href="#einblick">Beispiel ansehen ↓</a></div>
+ </div>
+ <img class="art" src="media/bogen.svg" width="510" height="398" alt="Die vierte von fünf Antwortmöglichkeiten auf einem Papierbogen ist angekreuzt.">
+</section>
+<section class="demo" id="einblick">
+ <div class="wrap">
+ <p class="label">Im Beispielprojekt &nbsp; / &nbsp; Seminarfeedback</p>
+ <h2>Drei Bögen, sieben Fragen.</h2>
+ <div class="switch" hidden aria-label="Ansicht auswählen" role="group"><button aria-pressed="false" aria-controls="vorlage"><span>01</span> Vorlage</button><button aria-pressed="true" aria-controls="pruefen"><span>02</span> Prüfung</button><button aria-pressed="false" aria-controls="export"><span>03</span> Export</button></div>
+ <article id="vorlage"><div><h3>Wo stehen die Kästchen?</h3><p>Lade eine leere Seite und ordne die Kästchen jeder Frage in Antwortreihenfolge zu. Speichere die Vorlage für alle Bögen mit diesem Layout.</p><a class="zoom" href="media/vorlage.png" target="_blank" rel="noopener">Ansicht vergrößern ↗</a></div><a href="media/vorlage.png" target="_blank" rel="noopener"><img src="media/vorlage.png" width="2100" height="1380" alt="Der Vorlageneditor ordnet jeder der sieben Fragen fünf Felder zu."></a></article>
+<article id="pruefen"><div><h3>Zwei Kreuze. Welche Antwort zählt?</h3><p>Auf dem ersten Seminarbogen sind bei „Tempo und Pausen“ die Antworten 2 und 4 markiert. Vergleiche beide mit dem Original. Bleibt die Absicht unklar, wähle „Unleserlich“.</p><a class="zoom" href="media/pruefen.png" target="_blank" rel="noopener">Ansicht vergrößern ↗</a></div><a href="media/pruefen.png" target="_blank" rel="noopener"><img src="media/pruefen.png" width="2100" height="1380" alt="Frage 3 hat zwei Kreuze. Die Prüfansicht zeigt beide Bildausschnitte."></a></article>
+<article id="export"><div><h3>Was steht am Ende in der Tabelle?</h3><p>In CSV und Excel bleiben die automatische Erkennung und deine Entscheidung getrennt. Auch später kannst du nachsehen, welche Antworten du korrigiert hast.</p><a class="zoom" href="media/export.png" target="_blank" rel="noopener">Ansicht vergrößern ↗</a></div><a href="media/export.png" target="_blank" rel="noopener"><img src="media/export.png" width="2100" height="1380" alt="Der Export bietet CSV für R und eine Excel-Arbeitsmappe an."></a></article>
+ </div>
+</section>
+<section class="wrap downloads" id="download">
+ <p class="label">Download &nbsp; / &nbsp; Version 3.0.0</p>
+ <h2>SheetOMR für deinen Rechner</h2>
+ <p class="intro">Die ZIP-Datei vollständig entpacken. Python und drei Beispielbögen sind enthalten.</p>
+ <div class="platforms">
+ <section><h3><svg width="20" height="20" aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><path d="M1 1h8.2v8.2H1zm9.8 0H19v8.2h-8.2zM1 10.8h8.2V19H1zm9.8 0H19V19h-8.2z"/></svg>Windows 11</h3><p class="sub">x64 · Microsoft Edge WebView2 Runtime</p><p>Führe das Setup aus und öffne SheetOMR im Startmenü. Die Installation gilt für dein Benutzerkonto.</p><a href="https://github.com/Feili90/SheetOMR-Releases/releases/download/v3.0.0/SheetOMR-3.0-Windows-x64-Setup.zip" class="button"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Setup · 74 MiB</a><a href="https://github.com/Feili90/SheetOMR-Releases/releases/download/v3.0.0/SheetOMR-3.0-Windows-x64-Portable.zip">Portable Version · 103 MiB ↓</a></section>
+ <section><h3><svg width="21" height="21" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M9 17v4m6-4v4M6 21h12m-16-8h20"/></svg>Mac</h3><p class="sub">Apple Silicon · ab macOS 15</p><p>Öffne SheetOMR.app im entpackten Ordner. Wähle beim ersten Start „Beispiel öffnen“, um die Prüfansicht auszuprobieren.</p><a href="https://github.com/Feili90/SheetOMR-Releases/releases/download/v3.0.0/SheetOMR-3.0-Mac-arm64.zip" class="button"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Mac-App · 83 MiB</a></section>
+ </div>
+ <p class="fine">Die Windows-Pakete sind unsigniert. Die Mac-App ist lokal signiert und nicht von Apple notarisiert. Sollte der Start blockiert werden, lass die Schutzfunktionen aktiviert.</p>
+ <p class="links"><a href="https://github.com/Feili90/SheetOMR-Releases/releases/download/v3.0.0/SHA256SUMS.txt">SHA-256-Prüfsummen</a><a href="https://github.com/Feili90/SheetOMR-Releases/releases/tag/v3.0.0">Release auf GitHub ↗</a></p>
+</section>
+<section class="wrap faq" id="fragen">
+ <div><p class="label">Häufige Fragen</p><h2>Gut zu wissen</h2><a href="https://github.com/Feili90/SheetOMR-Releases/blob/main/ANLEITUNG.md">Zur Kurzanleitung ↗</a></div>
+ <div>
+ <details><summary>Welche Fragebögen kann ich einlesen?</summary><p>Gedruckte Formulare mit gleich großen, quadratischen Kästchen und einer zulässigen Antwort je Frage. Für jedes Seitenlayout brauchst du ein eigenes Projekt. SheetOMR liest PDF- und TIFF-Stapel sowie einzelne PNG-, JPEG-, BMP- und WebP-Bilder.</p></details>
+ <details><summary>Wie prüfe ich die Ergebnisse?</summary><p>Vergleiche die Seitenzahl und das Fehlerprotokoll mit den Originalen. Prüfe auch eine Stichprobe der eindeutigen Antworten. Die Prozentzahlen zeigen den Anteil zusätzlicher dunkler Pixel im Kästchen. SheetOMR ist nicht klinisch validiert und berechnet keine Fragebogenscores.</p></details>
+ <details><summary>Wo bleiben meine Daten?</summary><p>Die Auswertung funktioniert offline. Projekte und Exporte liegen im Ordner <code>SheetOMR</code> in deinem Benutzerprofil. Die App hat keine eigene Anmeldung oder Datenverschlüsselung. Nutze zum Testen künstliche Daten und bewahre die Originale separat auf.</p></details>
+ <details><summary>Wie starte ich die portable Version?</summary><p>Entpacke das gesamte ZIP und öffne <code>SheetOMR.exe</code>. Der Ordner <code>_internal</code> muss neben der EXE bleiben. Auch die portable Version speichert Projekte in deinem Benutzerprofil.</p></details>
+ <details><summary>Wie kann ich einen Fehler melden?</summary><p>Beschreibe im <a href="https://github.com/Feili90/SheetOMR-Releases/issues/new">öffentlichen GitHub-Issue</a> dein System und die Schritte zum Nachstellen. Verwende nur künstliche Beispiele. Entferne persönliche Angaben aus Dateipfaden und Bildern.</p></details>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><a href="#oben" class="brand"><img width="27" height="27" src="media/icon.svg" alt="">SheetOMR</a><a href="https://github.com/Feili90/SheetOMR-Releases">GitHub ↗</a><a href="https://github.com/Feili90/SheetOMR-Releases/issues/new">Feedback ↗</a></div></footer>
+<script>
+const selector = document.querySelector('.switch')
+const buttons = [...selector.querySelectorAll('button')]
+function show(chosen) {
+  for (const button of buttons) {
+    button.setAttribute('aria-pressed', String(button === chosen))
+    document.getElementById(button.getAttribute('aria-controls')).hidden = button !== chosen
+  }
+}
+buttons.forEach(button => button.addEventListener('click', () => show(button)))
+show(buttons[1])
+selector.hidden = false
+</script>
+</body></html>
